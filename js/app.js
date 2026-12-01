@@ -139,6 +139,14 @@ function renderHome() {
     <div class="wrap">
       <section class="domains">${domainCards}</section>
       <section class="featured">
+        <h2 class="section-head">느낌으로 고르는 이미지 제작</h2>
+        <a class="domain-card" href="image-skills.html">
+          <h3>클레이부터 에디토리얼 표지까지</h3>
+          <p>실제 공개 예시를 보고 원하는 분위기를 고른 뒤, 내 주제를 넣어 제작 요청을 준비하세요.</p>
+          <div class="count"><b>22</b>개 예시 · <b>13</b>개 공개 스킬</div>
+        </a>
+      </section>
+      <section class="featured">
         <h2 class="section-head">오늘의 항목 <button class="shuffle-btn" id="shuffle">셔플</button></h2>
         <div class="featured-grid" id="featuredGrid">${featured.map(cardHTML).join('')}</div>
       </section>

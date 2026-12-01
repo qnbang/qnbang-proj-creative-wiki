@@ -1,0 +1,101 @@
+/* 기존 MMCA 위키의 색·폰트·컨테이너를 재사용한다. */
+.image-skills-page { font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; }
+.image-skills-page button, .image-skills-page input, .image-skills-page textarea, .image-skills-page select { font: inherit; }
+.image-skills-page button { line-height: 1.3; }
+.image-skills-page .nav-link, .image-skills-page .footer-links { font-size: 14px; }
+.image-skills-page [hidden] { display: none !important; }
+.ig-main { max-width: var(--container, 1280px); padding: 0 var(--gutter, 30px) 64px; margin-inline: auto; }
+.ig-skip { position: fixed; left: 16px; top: -100px; z-index: 100; padding: 12px 20px; color: var(--on-accent); background: var(--accent); }
+.ig-skip:focus { top: 8px; }
+.ig-intro { padding: 48px 0 32px; }
+.ig-intro h1 { font-size: 40px; font-weight: 600; line-height: 1.3; margin-bottom: 16px; }
+.ig-intro > p { color: var(--ink-muted); }
+.ig-intro .ig-meta { margin-top: 12px; }
+.ig-meta { font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+.ig-controls { margin-bottom: 24px; }
+.ig-tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px; }
+.ig-tabs button { position: relative; min-height: 52px; padding: 8px 0 16px; color: var(--ink-muted); }
+.ig-tabs button[aria-selected="true"] { font-weight: 600; color: var(--ink); }
+.ig-tabs button[aria-selected="true"]::after { position: absolute; content: ""; inset: auto 0 -1px; height: 2px; background: var(--ink); }
+.ig-search { display: flex; flex-direction: column; gap: 8px; }
+.ig-search > span { font-size: 14px; color: var(--ink-muted); }
+.ig-search input { width: 100%; min-height: 52px; border: 1px solid var(--hairline); border-radius: var(--radius); padding: 12px 16px; color: var(--ink); background: var(--bg); }
+.ig-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ig-filters button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--hairline); border-radius: var(--radius-pill); font-size: 14px; }
+.ig-filters button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.ig-results-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.ig-text-button { min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.ig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; align-items: stretch; }
+.ig-card { display: flex; flex-direction: column; min-width: 0; }
+.ig-image-button { display: block; width: 100%; cursor: zoom-in; background: var(--media-bg); }
+.ig-media { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 320px; overflow: hidden; background: var(--media-bg); }
+.ig-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ig-media.ig-broken::after, .ig-no-image { display: grid; place-items: center; padding: 24px; color: var(--ink-muted); font-size: 14px; text-align: center; }
+.ig-media.ig-broken::after { content: "이미지를 불러오지 못했습니다. 상세에서 원본을 확인하세요."; position: absolute; inset: 0; }
+.ig-media.ig-broken img { visibility: hidden; }
+.ig-card-copy { display: flex; flex-direction: column; flex: 1; padding-top: 16px; }
+.ig-card h2 { font-size: 20px; line-height: 1.35; font-weight: 600; margin-bottom: 8px; }
+.ig-card-description { font-size: 16px; line-height: 1.65; margin: 8px 0 16px; }
+.ig-card .ig-button { margin-top: auto; align-self: flex-start; }
+.ig-card-tags { color: var(--ink-muted); font-size: 14px; line-height: 1.6; }
+.ig-card-skill { font-size: 14px; margin-bottom: 4px; color: var(--ink-muted); }
+.ig-button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 20px; color: var(--ink); background: transparent; border: 1px solid var(--hairline); border-radius: var(--radius); text-align: center; }
+.ig-button:hover { background: var(--surface-hover); }
+.ig-button-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ig-button-primary:hover { background: var(--accent-press); }
+.ig-state { padding: 48px 0; color: var(--ink-muted); }
+.ig-state .ig-button { margin-top: 16px; }
+.ig-dialog { position: fixed; inset: 0; width: min(1120px, calc(100% - 48px)); max-height: calc(100dvh - 48px); margin: auto; padding: 24px; border: 1px solid var(--hairline); border-radius: var(--radius); color: var(--ink); background: var(--bg); overflow: auto; }
+.ig-dialog::backdrop { background: rgba(20, 20, 20, .48); }
+.image-skills-page:has(.ig-dialog[open]) { overflow: hidden; }
+.ig-dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.ig-dialog-bar .ig-button { min-height: 44px; padding: 8px 16px; }
+.ig-dialog-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.ig-dialog-image { margin: 0 0 24px; }
+.ig-dialog-image .ig-media { height: auto; min-height: 240px; max-height: 640px; }
+.ig-dialog-image img { max-height: 640px; height: auto; }
+.ig-dialog-image figcaption { margin-top: 8px; }
+.ig-dialog h2 { font-size: 26px; line-height: 1.3; margin-bottom: 12px; font-weight: 600; }
+.ig-dialog h3 { font-size: 20px; line-height: 1.35; font-weight: 600; margin: 24px 0 12px; }
+.ig-dialog p + p { margin-top: 12px; }
+.ig-dialog dl { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px 12px; font-size: 14px; margin-top: 20px; }
+.ig-dialog dt { color: var(--ink-muted); }
+.ig-dialog dd { margin: 0; min-width: 0; }
+.ig-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 14px; }
+.ig-links a { color: var(--link); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.ig-card-links { margin: 0 0 16px; }
+.ig-request { border-left: 1px solid var(--hairline); padding-left: 32px; min-width: 0; }
+.ig-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.ig-field label { font-size: 14px; font-weight: 600; }
+.ig-field input, .ig-field textarea, .ig-field select { width: 100%; padding: 12px; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--bg); color: var(--ink); min-height: 52px; }
+.ig-field textarea { resize: vertical; line-height: 1.65; }
+.ig-field textarea.ig-request-text { min-height: 330px; font-size: 14px; }
+.ig-request-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.ig-copy-status { min-height: 24px; margin-top: 12px; font-size: 14px; color: var(--ink-muted); }
+@media (hover: hover) { .ig-image-button:hover { background: var(--surface-hover); } }
+@media (max-width: 1050px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .image-skills-page { --gutter: 20px; }
+  .image-skills-page .site-header { height: auto; }
+  .image-skills-page .nav { min-height: 64px; flex-wrap: wrap; padding-block: 12px; gap: 8px 20px; }
+  .image-skills-page .nav-logo { margin-right: 0; }
+  .image-skills-page .nav-links { gap: 20px; flex-wrap: wrap; }
+  .image-skills-page .nav-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .ig-intro { padding-top: 32px; }
+  .ig-intro h1 { font-size: 32px; }
+  .ig-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 20px; }
+  .ig-dialog-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ig-request { border-left: none; padding-left: 0; border-top: 1px solid var(--hairline); padding-top: 24px; }
+  .ig-dialog-image .ig-media { min-height: 160px; }
+  .ig-dialog h2 { font-size: 24px; }
+}
+@media (max-width: 650px) { .ig-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .ig-media { height: 360px; } }
+@media (prefers-reduced-motion: reduce) { .image-skills-page *, .image-skills-page *::before, .image-skills-page *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+/* 필터는 검색과 한 줄로 묶어 이미지가 먼저 보이도록 한다. */
+.ig-search-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); gap: 16px; }
+.ig-filters { display: block; margin: 0; }
+.ig-filters label { display: flex; flex-direction: column; gap: 8px; }
+.ig-filters label > span { font-size: 14px; color: var(--ink-muted); }
+.ig-filters select { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid var(--hairline); border-radius: var(--radius); color: var(--ink); background: var(--bg); }
+@media (max-width: 540px) { .ig-search-filters { grid-template-columns: minmax(0, 1fr); gap: 12px; } }

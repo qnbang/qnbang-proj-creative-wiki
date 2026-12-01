@@ -143,7 +143,7 @@ function renderHome() {
         <a class="domain-card" href="image-skills.html">
           <h3>클레이부터 에디토리얼 표지까지</h3>
           <p>실제 공개 예시를 보고 원하는 분위기를 고른 뒤, 내 주제를 넣어 제작 요청을 준비하세요.</p>
-          <div class="count"><b>22</b>개 예시 · <b>13</b>개 공개 스킬</div>
+          <div class="count" id="imageLibraryCount">공개 예시와 제작 스킬 보기</div>
         </a>
       </section>
       <section class="featured">
@@ -151,6 +151,14 @@ function renderHome() {
         <div class="featured-grid" id="featuredGrid">${featured.map(cardHTML).join('')}</div>
       </section>
     </div>`;
+  const imageCount = $('#imageLibraryCount');
+  fetch('data/image-skills.json', { cache: 'no-store' })
+    .then((response) => response.ok ? response.json() : null)
+    .then((catalog) => {
+      if (imageCount.isConnected && Array.isArray(catalog?.styles) && Array.isArray(catalog?.skills)) {
+        imageCount.textContent = `${catalog.styles.length}개 예시 · ${catalog.skills.length}개 공개 스킬`;
+      }
+    }).catch(() => {});
   $('#homeSearch').addEventListener('submit', (e) => {
     e.preventDefault();
     const q = e.target.querySelector('input').value.trim();
